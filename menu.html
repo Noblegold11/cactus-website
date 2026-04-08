@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Cactus Restaurant - Victoria Island, Lagos</title>
+    <meta name="description" content="Explore the diverse menu at Cactus Restaurant Lagos. From breakfast and seafood to pasta, burgers, and our signature bakery treats.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1B4332',
+                        secondary: '#F5EBE0',
+                        accent: '#D4A373',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .menu-hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/images/LtO7ZWdrB1kp.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .nav-scrolled {
+            background-color: rgba(27, 67, 50, 0.95);
+            backdrop-filter: blur(8px);
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+        }
+        .category-tab.active {
+            background-color: #1B4332;
+            color: white;
+            border-color: #1B4332;
+        }
+    </style>
+</head>
+<body class="bg-secondary text-primary font-sans">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 px-6 lg:px-12 flex justify-between items-center text-white">
+        <a href="index.html" class="text-2xl font-serif font-bold tracking-wider">CACTUS</a>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex space-x-8 font-medium uppercase text-sm tracking-widest">
+            <a href="index.html" class="hover:text-accent transition-colors border-b-2 border-transparent">Home</a>
+            <a href="menu.html" class="hover:text-accent transition-colors border-b-2 border-accent">Menu</a>
+            <a href="about.html" class="hover:text-accent transition-colors border-b-2 border-transparent">About</a>
+            <a href="gallery.html" class="hover:text-accent transition-colors border-b-2 border-transparent">Gallery</a>
+            <a href="contact.html" class="hover:text-accent transition-colors border-b-2 border-transparent">Contact</a>
+        </div>
+
+        <a href="contact.html#reserve" class="hidden md:block bg-accent hover:bg-white hover:text-primary text-white px-6 py-2 transition-all duration-300 font-bold uppercase text-xs tracking-widest">Book a Table</a>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-primary z-[60] transform translate-x-full transition-transform duration-300 flex flex-col items-center justify-center space-y-8 text-white text-2xl font-serif">
+        <button id="close-menu-btn" class="absolute top-8 right-8">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <a href="index.html" class="hover:text-accent">Home</a>
+        <a href="menu.html" class="hover:text-accent">Menu</a>
+        <a href="about.html" class="hover:text-accent">About</a>
+        <a href="gallery.html" class="hover:text-accent">Gallery</a>
+        <a href="contact.html" class="hover:text-accent">Contact</a>
+        <a href="contact.html#reserve" class="bg-accent text-white px-8 py-3 mt-4 uppercase text-sm tracking-widest font-bold">Book a Table</a>
+    </div>
+
+    <!-- Menu Hero -->
+    <section class="relative h-[40vh] flex items-center justify-center text-center text-white menu-hero-bg">
+        <div class="max-w-4xl px-6">
+            <h1 class="text-5xl md:text-6xl font-serif font-bold mb-4">Our Menu</h1>
+            <p class="text-lg opacity-90 max-w-xl mx-auto uppercase tracking-widest font-medium">A diverse selection of global flavors by the lagoon.</p>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="py-20 px-6 lg:px-12 max-w-7xl mx-auto">
+        <!-- Menu Categories Navigation -->
+        <div class="flex flex-wrap justify-center gap-4 mb-16">
+            <button class="category-tab active px-8 py-3 border-2 border-primary rounded-full uppercase text-xs tracking-widest font-bold transition-all duration-300" data-category="all">All</button>
+            <button class="category-tab px-8 py-3 border-2 border-primary rounded-full uppercase text-xs tracking-widest font-bold transition-all duration-300" data-category="breakfast">Breakfast</button>
+            <button class="category-tab px-8 py-3 border-2 border-primary rounded-full uppercase text-xs tracking-widest font-bold transition-all duration-300" data-category="starters">Starters</button>
+            <button class="category-tab px-8 py-3 border-2 border-primary rounded-full uppercase text-xs tracking-widest font-bold transition-all duration-300" data-category="main">Main Dishes</button>
+            <button class="category-tab px-8 py-3 border-2 border-primary rounded-full uppercase text-xs tracking-widest font-bold transition-all duration-300" data-category="seafood">Seafood</button>
+            <button class="category-tab px-8 py-3 border-2 border-primary rounded-full uppercase text-xs tracking-widest font-bold transition-all duration-300" data-category="pasta">Pasta</button>
+            <button class="category-tab px-8 py-3 border-2 border-primary rounded-full uppercase text-xs tracking-widest font-bold transition-all duration-300" data-category="burgers">Burgers</button>
+            <button class="category-tab px-8 py-3 border-2 border-primary rounded-full uppercase text-xs tracking-widest font-bold transition-all duration-300" data-category="bakery">Bakery & Desserts</button>
+            <button class="category-tab px-8 py-3 border-2 border-primary rounded-full uppercase text-xs tracking-widest font-bold transition-all duration-300" data-category="drinks">Drinks</button>
+        </div>
+
+        <!-- Menu Items Grid -->
+        <div id="menu-container" class="grid md:grid-cols-2 gap-x-16 gap-y-12">
+            <!-- Breakfast -->
+            <div class="menu-item" data-category="breakfast">
+                <div class="flex justify-between items-baseline mb-2">
+                    <h3 class="text-xl font-serif font-bold">English Breakfast</h3>
+                    <span class="text-accent font-bold">₦19,000</span>
+                </div>
+                <p class="text-sm opacity-70 leading-relaxed">Two eggs, sausages, bacon, grilled tomatoes, mushrooms, and toast.</p>
+            </div>
+            <div class="menu-item" data-category="breakfast">
+                <div class="flex justify-between items-baseline mb-2">
+                    <h3 class="text-xl font-serif font-bold">Salmon Avocado Toast</h3>
+                    <span class="text-accent font-bold">₦28,000</span>
+                </div>
+                <p class="text-sm opacity-70 leading-relaxed">Fresh sourdough topped with mashed avocado, smoked salmon, and poached eggs.</p>
+            </div>
+
+            <!-- Starters -->
+            <div class="menu-item" data-category="starters">
+                <div class="flex justify-between items-baseline mb-2">
+                    <h3 class="text-xl font-serif font-bold">Dynamite Shrimp</h3>
+                    <span class="text-accent font-bold">₦20,000</span>
+                </div>
+                <p class="text-sm opacity-70 leading-relaxed">Crispy fried shrimp tossed in our signature spicy dynamite sauce.</p>
+            </div>
+            <div class="menu-item" data-category="starters">
+                <div class="flex justify-between items-baseline mb-2">
+                    <h3 class="text-xl font-serif font-bold">Buffalo Bites</h3>
+                    <span class="text-accent font-bold">₦15,000</span>
+                </div>
+                <p class="text-sm opacity-70 leading-relaxed">Boneless chicken bites glazed in tangy buffalo sauce served with ranch.</p>
+            </div>
+
+            <!-- Main Dishes -->
+            <div class="menu-item" data-category="main">
+                <div class="flex justify-between items-baseline mb-2">
+                    <h3 class="text-xl font-serif font-bold">Pork Ribs</h3>
+                    <span class="text-accent font-bold">₦78,000</span>
+                </div>
+                <p class="text-sm opacity-70 leading-relaxed">Slow-cooked BBQ pork ribs served with coleslaw and choice of side.</p>
+            </div>
+            <div class="menu-item" data-category="main">
+                <div class="flex justify-between items-baseline mb-2">
+                    <h3 class="text-xl font-serif font-bold">Rib-Eye Steak</h3>
+                    <span class="text-accent font-bold">₦68,000</span>
+                </div>
+                <p class="text-sm opacity-70 leading-relaxed">Premium 300g rib-eye steak grilled to perfection with herb butter.</p>
+            </div>
+
+            <!-- Seafood -->
+            <div class="menu-item" data-category="seafood">
+                <div class="flex justify-between items-baseline mb-2">
+                    <h3 class="text-xl font-serif font-bold">Grilled Salmon Filet</h3>
+                    <span class="text-accent font-bold">₦48,000</span>
+                </div>
+                <p class="text-sm opacity-70 leading-relaxed">Fresh Atlantic salmon grilled with lemon-butter sauce and seasonal greens.</p>
+            </div>
+            <div class="menu-item" data-category="seafood">
+                <div class="flex justify-between items-baseline mb-2">
+                    <h3 class="text-xl font-serif font-bold">Jumbo Prawns</h3>
+                    <span class="text-accent font-bold">₦56,000</span>
+                </div>
+                <p class="text-sm opacity-70 leading-relaxed">Giant tiger prawns marinated in garlic and chili, grilled on open flame.</p>
+            </div>
+
+            <!-- Pasta -->
+            <div class="menu-item" data-category="pasta">
+                <div class="flex justify-between items-baseline mb-2">
+                    <h3 class="text-xl font-serif font-bold">Ocean Marinara</h3>
+                    <span class="text-accent font-bold">₦28,000</span>
+                </div>
+                <p class="text-sm opacity-70 leading-relaxed">Linguine pasta with mixed seafood in a rich tomato and herb sauce.</p>
+            </div>
+            <div class="menu-item" data-category="pasta">
+                <div class="flex justify-between items-baseline mb-2">
+                    <h3 class="text-xl font-serif font-bold">Chicken Alfredo</h3>
+                    <span class="text-accent font-bold">₦25,000</span>
+                </div>
+                <p class="text-sm opacity-70 leading-relaxed">Creamy white sauce with grilled chicken, parmesan, and fettuccine.</p>
+            </div>
+
+            <!-- Burgers -->
+            <div class="menu-item" data-category="burgers">
+                <div class="flex justify-between items-baseline mb-2">
+                    <h3 class="text-xl font-serif font-bold">Cactus Signature Burger</h3>
+                    <span class="text-accent font-bold">₦24,000</span>
+                </div>
+                <p class="text-sm opacity-70 leading-relaxed">Double beef patty, secret sauce, caramelized onions, and swiss cheese.</p>
+            </div>
+            <div class="menu-item" data-category="burgers">
+                <div class="flex justify-between items-baseline mb-2">
+                    <h3 class="text-xl font-serif font-bold">Mac & Beef Burger</h3>
+                    <span class="text-accent font-bold">₦33,000</span>
+                </div>
+                <p class="text-sm opacity-70 leading-relaxed">Juicy burger topped with creamy mac & cheese and crispy bacon.</p>
+            </div>
+
+            <!-- Bakery -->
+            <div class="menu-item" data-category="bakery">
+                <div class="flex justify-between items-baseline mb-2">
+                    <h3 class="text-xl font-serif font-bold">Giant Choc-Chip Cookie</h3>
+                    <span class="text-accent font-bold">₦8,000</span>
+                </div>
+                <p class="text-sm opacity-70 leading-relaxed">Our legendary oversized cookie, warm and gooey with premium chocolate.</p>
+            </div>
+            <div class="menu-item" data-category="bakery">
+                <div class="flex justify-between items-baseline mb-2">
+                    <h3 class="text-xl font-serif font-bold">Red Velvet Cake Slice</h3>
+                    <span class="text-accent font-bold">₦12,000</span>
+                </div>
+                <p class="text-sm opacity-70 leading-relaxed">Moist red velvet sponge with decadent cream cheese frosting.</p>
+            </div>
+
+            <!-- Drinks -->
+            <div class="menu-item" data-category="drinks">
+                <div class="flex justify-between items-baseline mb-2">
+                    <h3 class="text-xl font-serif font-bold">Signature Mocktails</h3>
+                    <span class="text-accent font-bold">₦12,000</span>
+                </div>
+                <p class="text-sm opacity-70 leading-relaxed">Freshly blended tropical fruits with our house-made syrups.</p>
+            </div>
+            <div class="menu-item" data-category="drinks">
+                <div class="flex justify-between items-baseline mb-2">
+                    <h3 class="text-xl font-serif font-bold">Lagos Passion</h3>
+                    <span class="text-accent font-bold">₦13,000</span>
+                </div>
+                <p class="text-sm opacity-70 leading-relaxed">Refreshing blend of passion fruit, mint, and soda.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Note -->
+    <section class="py-12 bg-primary/5 text-center px-6">
+        <p class="text-sm opacity-60 italic">* Prices are inclusive of VAT and service charges. Please inform your server of any allergies.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white pt-20 pb-10 px-6 lg:px-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div class="col-span-1 md:col-span-1">
+                <a href="index.html" class="text-3xl font-serif font-bold tracking-wider mb-6 block">CACTUS</a>
+                <p class="opacity-60 text-sm leading-relaxed">Victoria Island's iconic lagoon-side restaurant and bakery. Providing consistent quality and a relaxing atmosphere for over 15 years.</p>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-widest text-xs mb-6 text-accent">Quick Links</h4>
+                <ul class="space-y-4 text-sm opacity-70">
+                    <li><a href="menu.html" class="hover:text-accent transition-colors">Our Menu</a></li>
+                    <li><a href="about.html" class="hover:text-accent transition-colors">Our Story</a></li>
+                    <li><a href="gallery.html" class="hover:text-accent transition-colors">Gallery</a></li>
+                    <li><a href="contact.html" class="hover:text-accent transition-colors">Reservations</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-widest text-xs mb-6 text-accent">Contact</h4>
+                <ul class="space-y-4 text-sm opacity-70">
+                    <li>20/24 Ozumba Mbadiwe Ave, Victoria Island, Lagos</li>
+                    <li>Rest: 0802 7777 666</li>
+                    <li>Bakery: 0818 1777 666</li>
+                    <li>info@cactuslagos.com</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-widest text-xs mb-6 text-accent">Hours</h4>
+                <ul class="space-y-4 text-sm opacity-70">
+                    <li>Mon - Sun: 8:00 AM - 11:00 PM</li>
+                    <li>Bakery: 8:00 AM - 10:00 PM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-8 border-t border-white/10 flex flex-col md:row justify-between items-center opacity-50 text-xs uppercase tracking-widest">
+            <p>&copy; 2026 Cactus Restaurant. All rights reserved.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-accent">Instagram</a>
+                <a href="#" class="hover:text-accent">Facebook</a>
+                <a href="#" class="hover:text-accent">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+        });
+
+        // Menu Filtering Logic
+        const tabs = document.querySelectorAll('.category-tab');
+        const items = document.querySelectorAll('.menu-item');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Update active tab
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const category = tab.getAttribute('data-category');
+
+                // Filter items
+                items.forEach(item => {
+                    if (category === 'all' || item.getAttribute('data-category') === category) {
+                        item.classList.remove('hidden');
+                        item.classList.add('block');
+                    } else {
+                        item.classList.add('hidden');
+                        item.classList.remove('block');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

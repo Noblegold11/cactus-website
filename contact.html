@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Reservations | Cactus Restaurant - Victoria Island, Lagos</title>
+    <meta name="description" content="Book your table at Cactus Restaurant Lagos. Find our address, opening hours, and contact information for the best lagoon-side dining experience.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1B4332',
+                        secondary: '#F5EBE0',
+                        accent: '#D4A373',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .nav-scrolled {
+            background-color: rgba(27, 67, 50, 0.95);
+            backdrop-filter: blur(8px);
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+        }
+    </style>
+</head>
+<body class="bg-secondary text-primary font-sans">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 px-6 lg:px-12 flex justify-between items-center text-white bg-primary md:bg-transparent">
+        <a href="index.html" class="text-2xl font-serif font-bold tracking-wider">CACTUS</a>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex space-x-8 font-medium uppercase text-sm tracking-widest">
+            <a href="index.html" class="hover:text-accent transition-colors border-b-2 border-transparent">Home</a>
+            <a href="menu.html" class="hover:text-accent transition-colors border-b-2 border-transparent">Menu</a>
+            <a href="about.html" class="hover:text-accent transition-colors border-b-2 border-transparent">About</a>
+            <a href="gallery.html" class="hover:text-accent transition-colors border-b-2 border-transparent">Gallery</a>
+            <a href="contact.html" class="hover:text-accent transition-colors border-b-2 border-accent">Contact</a>
+        </div>
+
+        <a href="contact.html#reserve" class="hidden md:block bg-accent hover:bg-white hover:text-primary text-white px-6 py-2 transition-all duration-300 font-bold uppercase text-xs tracking-widest">Book a Table</a>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-primary z-[60] transform translate-x-full transition-transform duration-300 flex flex-col items-center justify-center space-y-8 text-white text-2xl font-serif">
+        <button id="close-menu-btn" class="absolute top-8 right-8">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <a href="index.html" class="hover:text-accent">Home</a>
+        <a href="menu.html" class="hover:text-accent">Menu</a>
+        <a href="about.html" class="hover:text-accent">About</a>
+        <a href="gallery.html" class="hover:text-accent">Gallery</a>
+        <a href="contact.html" class="hover:text-accent">Contact</a>
+        <a href="contact.html#reserve" class="bg-accent text-white px-8 py-3 mt-4 uppercase text-sm tracking-widest font-bold">Book a Table</a>
+    </div>
+
+    <!-- Contact Header -->
+    <section class="pt-32 pb-16 px-6 lg:px-12 text-center">
+        <h1 class="text-5xl md:text-6xl font-serif font-bold mb-4">Contact Us</h1>
+        <p class="text-lg opacity-70 max-w-2xl mx-auto">We're here to help you plan your perfect lagoon-side dining experience.</p>
+    </section>
+
+    <!-- Contact & Reservation Grid -->
+    <section class="pb-24 px-6 lg:px-12 max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-16">
+            <!-- Contact Info -->
+            <div>
+                <h2 class="text-3xl font-serif font-bold mb-8">Get in Touch</h2>
+                <div class="space-y-8">
+                    <div class="flex items-start space-x-6">
+                        <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold uppercase tracking-widest text-xs mb-2">Location</h4>
+                            <p class="opacity-70">20/24 Ozumba Mbadiwe Ave,<br>Victoria Island, Lagos 106104, Nigeria</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-6">
+                        <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold uppercase tracking-widest text-xs mb-2">Phone</h4>
+                            <p class="opacity-70">Restaurant: 0802 7777 666</p>
+                            <p class="opacity-70">Bakery: 0818 1777 666</p>
+                            <p class="opacity-70">Reservations: 0807 3777 666</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-6">
+                        <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold uppercase tracking-widest text-xs mb-2">Opening Hours</h4>
+                            <p class="opacity-70">Monday - Sunday: 8:00 AM - 11:00 PM</p>
+                            <p class="opacity-70">Bakery: 8:00 AM - 10:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Embed -->
+                <div class="mt-12 rounded-lg overflow-hidden h-64 shadow-lg border border-primary/10">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.7123456789!2d3.424123456789!3d6.432123456789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b8ad123456789%3A0x123456789abcdef!2sCactus%20Restaurant!5e0!3m2!1sen!2sng!4v1234567890123" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <!-- Reservation Form -->
+            <div id="reserve" class="bg-white p-8 md:p-12 rounded-lg shadow-xl border border-primary/5">
+                <h2 class="text-3xl font-serif font-bold mb-8">Reserve a Table</h2>
+                <form id="reservation-form" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest font-bold mb-2">Full Name</label>
+                            <input type="text" required class="w-full bg-secondary/50 border border-primary/10 px-4 py-3 focus:outline-none focus:border-accent transition-colors" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest font-bold mb-2">Email Address</label>
+                            <input type="email" required class="w-full bg-secondary/50 border border-primary/10 px-4 py-3 focus:outline-none focus:border-accent transition-colors" placeholder="john@example.com">
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest font-bold mb-2">Phone Number</label>
+                            <input type="tel" required class="w-full bg-secondary/50 border border-primary/10 px-4 py-3 focus:outline-none focus:border-accent transition-colors" placeholder="+234 ...">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest font-bold mb-2">Number of Guests</label>
+                            <select class="w-full bg-secondary/50 border border-primary/10 px-4 py-3 focus:outline-none focus:border-accent transition-colors">
+                                <option>1 Person</option>
+                                <option selected>2 People</option>
+                                <option>3 People</option>
+                                <option>4 People</option>
+                                <option>5+ People</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest font-bold mb-2">Date</label>
+                            <input type="date" required class="w-full bg-secondary/50 border border-primary/10 px-4 py-3 focus:outline-none focus:border-accent transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest font-bold mb-2">Time</label>
+                            <input type="time" required class="w-full bg-secondary/50 border border-primary/10 px-4 py-3 focus:outline-none focus:border-accent transition-colors">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest font-bold mb-2">Special Requests</label>
+                        <textarea rows="4" class="w-full bg-secondary/50 border border-primary/10 px-4 py-3 focus:outline-none focus:border-accent transition-colors" placeholder="Any allergies or special occasions?"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-primary text-white hover:bg-accent transition-all duration-300 py-4 font-bold uppercase text-sm tracking-widest shadow-lg">Confirm Reservation</button>
+                </form>
+                <div id="form-success" class="hidden mt-6 p-4 bg-green-100 text-green-800 rounded-lg text-center font-bold">
+                    Thank you! Your reservation request has been sent. We will contact you shortly.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white pt-20 pb-10 px-6 lg:px-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div class="col-span-1 md:col-span-1">
+                <a href="index.html" class="text-3xl font-serif font-bold tracking-wider mb-6 block">CACTUS</a>
+                <p class="opacity-60 text-sm leading-relaxed">Victoria Island's iconic lagoon-side restaurant and bakery. Providing consistent quality and a relaxing atmosphere for over 15 years.</p>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-widest text-xs mb-6 text-accent">Quick Links</h4>
+                <ul class="space-y-4 text-sm opacity-70">
+                    <li><a href="menu.html" class="hover:text-accent transition-colors">Our Menu</a></li>
+                    <li><a href="about.html" class="hover:text-accent transition-colors">Our Story</a></li>
+                    <li><a href="gallery.html" class="hover:text-accent transition-colors">Gallery</a></li>
+                    <li><a href="contact.html" class="hover:text-accent transition-colors">Reservations</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-widest text-xs mb-6 text-accent">Contact</h4>
+                <ul class="space-y-4 text-sm opacity-70">
+                    <li>20/24 Ozumba Mbadiwe Ave, Victoria Island, Lagos</li>
+                    <li>Rest: 0802 7777 666</li>
+                    <li>Bakery: 0818 1777 666</li>
+                    <li>info@cactuslagos.com</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-widest text-xs mb-6 text-accent">Hours</h4>
+                <ul class="space-y-4 text-sm opacity-70">
+                    <li>Mon - Sun: 8:00 AM - 11:00 PM</li>
+                    <li>Bakery: 8:00 AM - 10:00 PM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-8 border-t border-white/10 flex flex-col md:row justify-between items-center opacity-50 text-xs uppercase tracking-widest">
+            <p>&copy; 2026 Cactus Restaurant. All rights reserved.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-accent">Instagram</a>
+                <a href="#" class="hover:text-accent">Facebook</a>
+                <a href="#" class="hover:text-accent">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+                navbar.classList.add('bg-primary');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+                navbar.classList.remove('bg-primary');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+        });
+
+        // Form Submission Simulation
+        const form = document.getElementById('reservation-form');
+        const successMsg = document.getElementById('form-success');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            form.classList.add('opacity-50', 'pointer-events-none');
+            setTimeout(() => {
+                form.reset();
+                form.classList.add('hidden');
+                successMsg.classList.remove('hidden');
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

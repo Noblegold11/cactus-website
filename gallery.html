@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Cactus Restaurant - Victoria Island, Lagos</title>
+    <meta name="description" content="A visual journey through Cactus Restaurant. Explore our outdoor terrace, exquisite dishes, and relaxing atmosphere by the lagoon.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1B4332',
+                        secondary: '#F5EBE0',
+                        accent: '#D4A373',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .nav-scrolled {
+            background-color: rgba(27, 67, 50, 0.95);
+            backdrop-filter: blur(8px);
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+        }
+        /* Simple Lightbox Style */
+        #lightbox {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+        #lightbox img {
+            max-width: 90%;
+            max-height: 80%;
+            border: 4px solid white;
+        }
+    </style>
+</head>
+<body class="bg-secondary text-primary font-sans">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 px-6 lg:px-12 flex justify-between items-center text-white bg-primary md:bg-transparent">
+        <a href="index.html" class="text-2xl font-serif font-bold tracking-wider">CACTUS</a>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex space-x-8 font-medium uppercase text-sm tracking-widest">
+            <a href="index.html" class="hover:text-accent transition-colors border-b-2 border-transparent">Home</a>
+            <a href="menu.html" class="hover:text-accent transition-colors border-b-2 border-transparent">Menu</a>
+            <a href="about.html" class="hover:text-accent transition-colors border-b-2 border-transparent">About</a>
+            <a href="gallery.html" class="hover:text-accent transition-colors border-b-2 border-accent">Gallery</a>
+            <a href="contact.html" class="hover:text-accent transition-colors border-b-2 border-transparent">Contact</a>
+        </div>
+
+        <a href="contact.html#reserve" class="hidden md:block bg-accent hover:bg-white hover:text-primary text-white px-6 py-2 transition-all duration-300 font-bold uppercase text-xs tracking-widest">Book a Table</a>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-primary z-[60] transform translate-x-full transition-transform duration-300 flex flex-col items-center justify-center space-y-8 text-white text-2xl font-serif">
+        <button id="close-menu-btn" class="absolute top-8 right-8">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <a href="index.html" class="hover:text-accent">Home</a>
+        <a href="menu.html" class="hover:text-accent">Menu</a>
+        <a href="about.html" class="hover:text-accent">About</a>
+        <a href="gallery.html" class="hover:text-accent">Gallery</a>
+        <a href="contact.html" class="hover:text-accent">Contact</a>
+        <a href="contact.html#reserve" class="bg-accent text-white px-8 py-3 mt-4 uppercase text-sm tracking-widest font-bold">Book a Table</a>
+    </div>
+
+    <!-- Gallery Header -->
+    <section class="pt-32 pb-16 px-6 lg:px-12 text-center">
+        <h1 class="text-5xl md:text-6xl font-serif font-bold mb-4">Visual Experience</h1>
+        <p class="text-lg opacity-70 max-w-2xl mx-auto">Explore the sights of Cactus — from our lagoon views to our culinary creations.</p>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section class="pb-24 px-6 lg:px-12 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Outdoor Terrace -->
+            <div class="relative h-80 overflow-hidden group cursor-pointer gallery-item" data-image="assets/images/sQjzBNLyJhqb.jpg">
+                <img src="assets/images/sQjzBNLyJhqb.jpg" alt="Outdoor Terrace" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <p class="text-white font-serif text-xl">Lagoon Terrace</p>
+                </div>
+            </div>
+            <!-- Food 1 -->
+            <div class="relative h-80 overflow-hidden group cursor-pointer gallery-item" data-image="assets/images/LtO7ZWdrB1kp.jpg">
+                <img src="assets/images/LtO7ZWdrB1kp.jpg" alt="Exquisite Pasta" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <p class="text-white font-serif text-xl">Culinary Arts</p>
+                </div>
+            </div>
+            <!-- Bakery -->
+            <div class="relative h-80 overflow-hidden group cursor-pointer gallery-item" data-image="assets/images/bRDZ7M4lCS7J.jpg">
+                <img src="assets/images/bRDZ7M4lCS7J.jpg" alt="Bakery Treats" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <p class="text-white font-serif text-xl">Fresh Bakery</p>
+                </div>
+            </div>
+            <!-- Atmosphere 1 -->
+            <div class="relative h-80 overflow-hidden group cursor-pointer gallery-item" data-image="assets/images/p6eiUhxJBRG9.jpg">
+                <img src="assets/images/p6eiUhxJBRG9.jpg" alt="Evening Vibe" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <p class="text-white font-serif text-xl">Romantic Evening</p>
+                </div>
+            </div>
+            <!-- Interior -->
+            <div class="relative h-80 overflow-hidden group cursor-pointer gallery-item" data-image="assets/images/oGrWs5Q9qv7d.jpg">
+                <img src="assets/images/oGrWs5Q9qv7d.jpg" alt="Interior Seating" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <p class="text-white font-serif text-xl">Cozy Interior</p>
+                </div>
+            </div>
+            <!-- Food 2 -->
+            <div class="relative h-80 overflow-hidden group cursor-pointer gallery-item" data-image="assets/images/GpRMF476yiFf.jpg">
+                <img src="assets/images/GpRMF476yiFf.jpg" alt="Signature Burger" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <p class="text-white font-serif text-xl">Signature Dishes</p>
+                </div>
+            </div>
+            <!-- Extra 1 -->
+            <div class="relative h-80 overflow-hidden group cursor-pointer gallery-item" data-image="assets/images/aVrlqwVEfK8l.jpeg">
+                <img src="assets/images/aVrlqwVEfK8l.jpeg" alt="Lagoon View" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <p class="text-white font-serif text-xl">Waterfront</p>
+                </div>
+            </div>
+            <!-- Extra 2 -->
+            <div class="relative h-80 overflow-hidden group cursor-pointer gallery-item" data-image="assets/images/nfyZfOroTmKD.jpg">
+                <img src="assets/images/nfyZfOroTmKD.jpg" alt="Atmosphere Detail" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <p class="text-white font-serif text-xl">Vibrant Space</p>
+                </div>
+            </div>
+            <!-- Extra 3 -->
+            <div class="relative h-80 overflow-hidden group cursor-pointer gallery-item" data-image="assets/images/jlRMag1eb6dx.jpg">
+                <img src="assets/images/jlRMag1eb6dx.jpg" alt="Bakery Detail" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <p class="text-white font-serif text-xl">Bakery Arts</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Overlay -->
+    <div id="lightbox">
+        <button id="close-lightbox" class="absolute top-8 right-8 text-white">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <img id="lightbox-img" src="" alt="Lightbox">
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white pt-20 pb-10 px-6 lg:px-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div class="col-span-1 md:col-span-1">
+                <a href="index.html" class="text-3xl font-serif font-bold tracking-wider mb-6 block">CACTUS</a>
+                <p class="opacity-60 text-sm leading-relaxed">Victoria Island's iconic lagoon-side restaurant and bakery. Providing consistent quality and a relaxing atmosphere for over 15 years.</p>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-widest text-xs mb-6 text-accent">Quick Links</h4>
+                <ul class="space-y-4 text-sm opacity-70">
+                    <li><a href="menu.html" class="hover:text-accent transition-colors">Our Menu</a></li>
+                    <li><a href="about.html" class="hover:text-accent transition-colors">Our Story</a></li>
+                    <li><a href="gallery.html" class="hover:text-accent transition-colors">Gallery</a></li>
+                    <li><a href="contact.html" class="hover:text-accent transition-colors">Reservations</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-widest text-xs mb-6 text-accent">Contact</h4>
+                <ul class="space-y-4 text-sm opacity-70">
+                    <li>20/24 Ozumba Mbadiwe Ave, Victoria Island, Lagos</li>
+                    <li>Rest: 0802 7777 666</li>
+                    <li>Bakery: 0818 1777 666</li>
+                    <li>info@cactuslagos.com</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-widest text-xs mb-6 text-accent">Hours</h4>
+                <ul class="space-y-4 text-sm opacity-70">
+                    <li>Mon - Sun: 8:00 AM - 11:00 PM</li>
+                    <li>Bakery: 8:00 AM - 10:00 PM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-8 border-t border-white/10 flex flex-col md:row justify-between items-center opacity-50 text-xs uppercase tracking-widest">
+            <p>&copy; 2026 Cactus Restaurant. All rights reserved.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-accent">Instagram</a>
+                <a href="#" class="hover:text-accent">Facebook</a>
+                <a href="#" class="hover:text-accent">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+                navbar.classList.add('bg-primary');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+                navbar.classList.remove('bg-primary');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+        });
+
+        // Lightbox Logic
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeLightbox = document.getElementById('close-lightbox');
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const imgSrc = item.getAttribute('data-image');
+                lightboxImg.src = imgSrc;
+                lightbox.style.display = 'flex';
+                document.body.style.overflow = 'hidden'; // Disable scroll
+            });
+        });
+
+        closeLightbox.addEventListener('click', () => {
+            lightbox.style.display = 'none';
+            document.body.style.overflow = 'auto'; // Enable scroll
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+</body>
+</html>

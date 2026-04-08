@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cactus Restaurant | A Lagos Dining Icon by the Lagoon</title>
+    <meta name="description" content="Experience the finest lagoon-side dining in Victoria Island, Lagos. Cactus Restaurant offers a diverse menu, fresh bakery, and a relaxing atmosphere.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1B4332', // Deep Green
+                        secondary: '#F5EBE0', // Warm Beige
+                        accent: '#D4A373', // Muted Gold/Tan
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('assets/images/sQjzBNLyJhqb.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .nav-scrolled {
+            background-color: rgba(27, 67, 50, 0.95);
+            backdrop-filter: blur(8px);
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+        }
+    </style>
+</head>
+<body class="bg-secondary text-primary font-sans">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 px-6 lg:px-12 flex justify-between items-center text-white">
+        <a href="index.html" class="text-2xl font-serif font-bold tracking-wider">CACTUS</a>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex space-x-8 font-medium uppercase text-sm tracking-widest">
+            <a href="index.html" class="hover:text-accent transition-colors border-b-2 border-accent">Home</a>
+            <a href="menu.html" class="hover:text-accent transition-colors border-b-2 border-transparent">Menu</a>
+            <a href="about.html" class="hover:text-accent transition-colors border-b-2 border-transparent">About</a>
+            <a href="gallery.html" class="hover:text-accent transition-colors border-b-2 border-transparent">Gallery</a>
+            <a href="contact.html" class="hover:text-accent transition-colors border-b-2 border-transparent">Contact</a>
+        </div>
+
+        <a href="contact.html#reserve" class="hidden md:block bg-accent hover:bg-white hover:text-primary text-white px-6 py-2 transition-all duration-300 font-bold uppercase text-xs tracking-widest">Book a Table</a>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-primary z-[60] transform translate-x-full transition-transform duration-300 flex flex-col items-center justify-center space-y-8 text-white text-2xl font-serif">
+        <button id="close-menu-btn" class="absolute top-8 right-8">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <a href="index.html" class="hover:text-accent">Home</a>
+        <a href="menu.html" class="hover:text-accent">Menu</a>
+        <a href="about.html" class="hover:text-accent">About</a>
+        <a href="gallery.html" class="hover:text-accent">Gallery</a>
+        <a href="contact.html" class="hover:text-accent">Contact</a>
+        <a href="contact.html#reserve" class="bg-accent text-white px-8 py-3 mt-4 uppercase text-sm tracking-widest font-bold">Book a Table</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center text-center text-white hero-bg">
+        <div class="max-w-4xl px-6">
+            <h1 class="text-5xl md:text-7xl font-serif font-bold mb-6 leading-tight">A Lagos Dining Icon by the Lagoon</h1>
+            <p class="text-lg md:text-xl mb-10 font-light max-w-2xl mx-auto opacity-90">Experience the perfect blend of international cuisine and relaxed lagoon-side vibes at Victoria Island's favorite dining destination.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="menu.html" class="bg-white text-primary hover:bg-accent hover:text-white px-10 py-4 transition-all duration-300 font-bold uppercase text-sm tracking-widest">View Menu</a>
+                <a href="contact.html#reserve" class="border-2 border-white text-white hover:bg-white hover:text-primary px-10 py-4 transition-all duration-300 font-bold uppercase text-sm tracking-widest">Reserve a Table</a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7-7-7"></path></svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-24 px-6 lg:px-12 max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+        <div>
+            <span class="text-accent font-bold uppercase tracking-widest text-sm mb-4 block">Our Story</span>
+            <h2 class="text-4xl md:text-5xl font-serif font-bold mb-8 leading-tight">About Cactus Restaurant</h2>
+            <p class="text-lg mb-6 leading-relaxed opacity-80">For years, Cactus has been a cornerstone of the Lagos dining scene. Nestled along the Ozumba Mbadiwe waterfront, we offer a cozy lagoon atmosphere that transitions seamlessly from a bright breakfast spot to a romantic evening destination.</p>
+            <p class="text-lg mb-8 leading-relaxed opacity-80">Whether you're here for our legendary bakery treats, a family lunch, or signature cocktails by the water, every visit is designed to be an experience in consistency and quality.</p>
+            <a href="about.html" class="inline-flex items-center text-primary font-bold uppercase text-sm tracking-widest group">
+                Learn More <svg class="w-5 h-5 ml-2 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+            </a>
+        </div>
+        <div class="relative">
+            <img src="assets/images/aVrlqwVEfK8l.jpeg" alt="Cactus Outdoor Seating" class="rounded-lg shadow-2xl">
+            <div class="absolute -bottom-8 -left-8 bg-primary text-white p-8 hidden lg:block rounded-lg shadow-xl">
+                <p class="text-3xl font-serif font-bold mb-1">15+</p>
+                <p class="text-xs uppercase tracking-widest opacity-70">Years of Excellence</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="bg-primary text-white py-24 px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-serif font-bold mb-4">The Cactus Experience</h2>
+            <div class="w-24 h-1 bg-accent mx-auto"></div>
+        </div>
+        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 text-center">
+            <div class="p-6">
+                <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h3 class="font-bold mb-2">Lagoon View</h3>
+                <p class="text-sm opacity-70">Breathtaking outdoor terrace dining.</p>
+            </div>
+            <div class="p-6">
+                <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18z"></path></svg>
+                </div>
+                <h3 class="font-bold mb-2">Fresh Bakery</h3>
+                <p class="text-sm opacity-70">Handcrafted cakes and desserts.</p>
+            </div>
+            <div class="p-6">
+                <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h3 class="font-bold mb-2">All-Day Dining</h3>
+                <p class="text-sm opacity-70">Breakfast, lunch, and dinner.</p>
+            </div>
+            <div class="p-6">
+                <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h3 class="font-bold mb-2">Cocktails</h3>
+                <p class="text-sm opacity-70">Curated signature drink menu.</p>
+            </div>
+            <div class="p-6">
+                <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                </div>
+                <h3 class="font-bold mb-2">Family Friendly</h3>
+                <p class="text-sm opacity-70">Welcoming space for all ages.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Dishes -->
+    <section class="py-24 px-6 lg:px-12 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <span class="text-accent font-bold uppercase tracking-widest text-sm mb-4 block">Chef's Recommendations</span>
+            <h2 class="text-4xl md:text-5xl font-serif font-bold mb-4">Popular Dishes</h2>
+            <p class="opacity-70 max-w-2xl mx-auto">A glimpse into our most-loved creations, crafted with the freshest ingredients.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Dish 1 -->
+            <div class="bg-white rounded-lg overflow-hidden shadow-lg group">
+                <div class="h-64 overflow-hidden">
+                    <img src="assets/images/GpRMF476yiFf.jpg" alt="Cactus Signature Burger" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="p-8">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-serif font-bold">Cactus Signature Burger</h3>
+                        <span class="text-accent font-bold">₦24,000</span>
+                    </div>
+                    <p class="text-sm opacity-70 mb-6">Our famous beef patty with secret sauce, caramelized onions, and premium cheese.</p>
+                    <a href="menu.html" class="text-xs font-bold uppercase tracking-widest border-b-2 border-accent pb-1">Full Menu</a>
+                </div>
+            </div>
+            <!-- Dish 2 -->
+            <div class="bg-white rounded-lg overflow-hidden shadow-lg group">
+                <div class="h-64 overflow-hidden">
+                    <img src="assets/images/LtO7ZWdrB1kp.jpg" alt="Seafood Pasta" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="p-8">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-serif font-bold">Ocean Marinara</h3>
+                        <span class="text-accent font-bold">₦28,000</span>
+                    </div>
+                    <p class="text-sm opacity-70 mb-6">Fresh lagoon-sourced seafood tossed in a rich, homemade tomato and herb sauce.</p>
+                    <a href="menu.html" class="text-xs font-bold uppercase tracking-widest border-b-2 border-accent pb-1">Full Menu</a>
+                </div>
+            </div>
+            <!-- Dish 3 -->
+            <div class="bg-white rounded-lg overflow-hidden shadow-lg group">
+                <div class="h-64 overflow-hidden">
+                    <img src="assets/images/bRDZ7M4lCS7J.jpg" alt="Fresh Bakery Cakes" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="p-8">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-serif font-bold">Signature Cakes</h3>
+                        <span class="text-accent font-bold">From ₦15,000</span>
+                    </div>
+                    <p class="text-sm opacity-70 mb-6">Daily baked decadent cakes and pastries from our world-class bakery section.</p>
+                    <a href="menu.html" class="text-xs font-bold uppercase tracking-widest border-b-2 border-accent pb-1">Full Menu</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="bg-secondary py-24 px-6 lg:px-12 border-t border-primary/10">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-3 gap-12">
+            <div class="lg:col-span-1">
+                <h2 class="text-4xl font-serif font-bold mb-6">What Our Guests Say</h2>
+                <p class="opacity-70 mb-8">Join the thousands of satisfied diners who have made Cactus their home away from home in Lagos.</p>
+                <div class="flex items-center space-x-2 text-accent">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                    <span class="font-bold text-primary">4.5/5 on TripAdvisor</span>
+                </div>
+            </div>
+            <div class="lg:col-span-2 grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-sm">
+                    <p class="italic mb-6 opacity-80">"The avocado toast here is hilarious! Easily the best breakfast spot in VI with a view that never gets old."</p>
+                    <div class="font-bold">Chidi O.</div>
+                    <div class="text-xs uppercase tracking-widest opacity-50">Verified Guest</div>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-sm">
+                    <p class="italic mb-6 opacity-80">"Perfect for a Sunday family lunch. The kids love the bakery treats and we love the relaxing lagoon breeze."</p>
+                    <div class="font-bold">Sarah W.</div>
+                    <div class="text-xs uppercase tracking-widest opacity-50">Verified Guest</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Preview -->
+    <section class="py-24">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 text-center mb-12">
+            <h2 class="text-4xl font-serif font-bold">Atmosphere</h2>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 px-2">
+            <div class="h-64 overflow-hidden">
+                <img src="assets/images/p6eiUhxJBRG9.jpg" alt="Gallery 1" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700">
+            </div>
+            <div class="h-64 overflow-hidden">
+                <img src="assets/images/oGrWs5Q9qv7d.jpg" alt="Gallery 2" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700">
+            </div>
+            <div class="h-64 overflow-hidden">
+                <img src="assets/images/nfyZfOroTmKD.jpg" alt="Gallery 3" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700">
+            </div>
+            <div class="h-64 overflow-hidden">
+                <img src="assets/images/jlRMag1eb6dx.jpg" alt="Gallery 4" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700">
+            </div>
+        </div>
+        <div class="text-center mt-12">
+            <a href="gallery.html" class="border-2 border-primary text-primary hover:bg-primary hover:text-white px-10 py-3 transition-all duration-300 font-bold uppercase text-sm tracking-widest">View Full Gallery</a>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="bg-primary py-20 px-6 text-center text-white">
+        <h2 class="text-4xl md:text-5xl font-serif font-bold mb-8">Reserve Your Table Today</h2>
+        <p class="text-lg opacity-80 mb-10 max-w-xl mx-auto">Don't miss out on the lagoon-side experience. Book your spot for breakfast, lunch, or dinner.</p>
+        <a href="contact.html#reserve" class="bg-accent hover:bg-white hover:text-primary text-white px-12 py-4 transition-all duration-300 font-bold uppercase text-sm tracking-widest inline-block">Book Now</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white pt-20 pb-10 px-6 lg:px-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div class="col-span-1 md:col-span-1">
+                <a href="index.html" class="text-3xl font-serif font-bold tracking-wider mb-6 block">CACTUS</a>
+                <p class="opacity-60 text-sm leading-relaxed">Victoria Island's iconic lagoon-side restaurant and bakery. Providing consistent quality and a relaxing atmosphere for over 15 years.</p>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-widest text-xs mb-6 text-accent">Quick Links</h4>
+                <ul class="space-y-4 text-sm opacity-70">
+                    <li><a href="menu.html" class="hover:text-accent transition-colors">Our Menu</a></li>
+                    <li><a href="about.html" class="hover:text-accent transition-colors">Our Story</a></li>
+                    <li><a href="gallery.html" class="hover:text-accent transition-colors">Gallery</a></li>
+                    <li><a href="contact.html" class="hover:text-accent transition-colors">Reservations</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-widest text-xs mb-6 text-accent">Contact</h4>
+                <ul class="space-y-4 text-sm opacity-70">
+                    <li>20/24 Ozumba Mbadiwe Ave, Victoria Island, Lagos</li>
+                    <li>Rest: 0802 7777 666</li>
+                    <li>Bakery: 0818 1777 666</li>
+                    <li>info@cactuslagos.com</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-widest text-xs mb-6 text-accent">Hours</h4>
+                <ul class="space-y-4 text-sm opacity-70">
+                    <li>Mon - Sun: 8:00 AM - 11:00 PM</li>
+                    <li>Bakery: 8:00 AM - 10:00 PM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-8 border-t border-white/10 flex flex-col md:row justify-between items-center opacity-50 text-xs uppercase tracking-widest">
+            <p>&copy; 2026 Cactus Restaurant. All rights reserved.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-accent">Instagram</a>
+                <a href="#" class="hover:text-accent">Facebook</a>
+                <a href="#" class="hover:text-accent">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+        });
+
+        // Close menu on link click
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+            });
+        });
+    </script>
+</body>
+</html>
